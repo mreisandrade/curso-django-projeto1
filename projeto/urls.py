@@ -16,7 +16,32 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.http import HttpResponse
+
+
+# Função View atribuida ao path
+# Recebe uma request (requisição)
+# Deve retornar uma HTTPResponse (resposta HTTP)
+def home(request):
+    return HttpResponse('home')
+
+
+def sobre(request):
+    return HttpResponse('sobre')
+
+
+def contato(request):
+    return HttpResponse('contato')
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # Caminho da aplicação
+    # Recebe dois argumentos iniciais:
+    # route: caminho da aplicação (nunca começa com /, sempre termina com /)
+    # view: função que renderiza a vizualização da página
+    path('sobre/', sobre),
+    path('contato/', contato),
+    # Página inicial
+    path('', home),
 ]
