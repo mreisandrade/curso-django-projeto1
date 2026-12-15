@@ -15,33 +15,16 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from django.http import HttpResponse
-
-
-# Função View atribuida ao path
-# Recebe uma request (requisição)
-# Deve retornar uma HTTPResponse (resposta HTTP)
-def home(request):
-    return HttpResponse('home')
-
-
-def sobre(request):
-    return HttpResponse('sobre')
-
-
-def contato(request):
-    return HttpResponse('contato')
+from django.urls import path, include
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # Caminho da aplicação
-    # Recebe dois argumentos iniciais:
-    # route: caminho da aplicação (nunca começa com /, sempre termina com /)
-    # view: função que renderiza a vizualização da página
-    path('sobre/', sobre),
-    path('contato/', contato),
-    # Página inicial
-    path('', home),
+    # Adicionando os caminhos do app recipe com include
+    # Recebe como argumento <nome_do_app>.<nome do arquivo>
+    path('', include('recipes.urls')) # Página inicial '/'
+    # Cria um subdomínio para o app
+    # No app, o acesso passa a ser
+    # recipes/, recipes/sobre/, recipes/contato/
+    # path('recipes/', include('recipes.urls')) # Página inicial 'recipes/'
 ]
