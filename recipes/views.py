@@ -15,8 +15,8 @@ def home(request):
     # context: Contexto, usado para enviar variáveis para o html
     return render(
         request, 
-        'recipes/home.html', 
+        'recipes/pages/home.html', 
         context={
-            'nome': 'Matheus Andrade'
+            'name': 'Matheus Andrade'
         },
     )
