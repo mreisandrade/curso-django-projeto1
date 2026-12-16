@@ -20,11 +20,3 @@ def home(request):
             'nome': 'Matheus Andrade'
         },
     )
-
-
-def sobre(request):
-    return HttpResponse('sobre')
-
-
-def contato(request):
-    return HttpResponse('contato')
