@@ -16,7 +16,18 @@ def home(request):
     return render(
         request, 
         'recipes/pages/home.html', 
-        context={
-            'name': 'Matheus Andrade'
-        },
+        context={},
+    )
+
+
+# Exibe uma receita
+def recipe(request, id):
+    # A função render é utilizada para renderizar a página
+    # Recebe a request e caminho do arquivo do template
+    # O render busca esse arquivo dentro da pasta templates
+    # context: Contexto, usado para enviar variáveis para o html
+    return render(
+        request, 
+        'recipes/pages/recipe-view.html', 
+        context={},
     )
