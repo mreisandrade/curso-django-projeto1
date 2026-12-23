@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <!-- Incluindo a head do partials -->   
+    {% include "recipes/partials/head.html" %}
+    <title>{% block title %}{% endblock title %}Recipes</title>
+</head>
+
+<body>
+    {% include "recipes/partials/header.html" %} 
+    {% include "recipes/partials/search.html" %}
+    
+    <main class="main-content-container">
+        {% comment %} 
+            Criando um bloco para conteúdo.
+            No arquivo filho, o conteúdo será adicionado aqui.
+            Para isso, use a variável content.
+            Se usar aspas aqui, use também na outra página. Mas não é obrigatório o uso delas. Apenas mantenha o padrão. 
+        {% endcomment %}
+        {% block content %}{% endblock content %}
+    </main>
+
+    {% include "recipes/partials/footer.html" %}
+</body>

@@ -1,15 +1,19 @@
-<!-- Incluindo a head do partials -->
-{% include "recipes/partials/head.html" %}
+{% extends "global/base.html" %}
+{% comment %} 
+    Extendendo o arquivo base.
+    Não esqueça de adicionar o caminho da pasta base_templates na lista de BASE_DIRS no settings.py.
+{% endcomment %}
 
-<body>
-    {% include "recipes/partials/header.html" %} 
-    {% include "recipes/partials/search.html" %}
-    
-    <main class="main-content-container">
-        <div class="main-content main-content-list container">
-            {% include "recipes/partials/recipe.html" %}
-        </div>
-    </main>
+{% block title %}ALTERAR | {% endblock title %}
 
-    {% include "recipes/partials/footer.html" %}
-</body>
+{% comment %} Usando a variável content para enviar trechos HTML a base da página {% endcomment %}
+{% block content %}
+<div class="main-content main-content-list container">
+    {% include "recipes/partials/recipe.html" %}
+    {% include "recipes/partials/recipe.html" %}
+    {% include "recipes/partials/recipe.html" %}
+    {% include "recipes/partials/recipe.html" %}
+    {% include "recipes/partials/recipe.html" %}
+    {% include "recipes/partials/recipe.html" %}
+</div>
+{% endblock content %}
