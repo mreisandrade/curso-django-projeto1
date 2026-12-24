@@ -9,11 +9,13 @@
 {% comment %} Usando a variável content para enviar trechos HTML a base da página {% endcomment %}
 {% block content %}
 <div class="main-content main-content-list container">
-    {% include "recipes/partials/recipe.html" %}
-    {% include "recipes/partials/recipe.html" %}
-    {% include "recipes/partials/recipe.html" %}
-    {% include "recipes/partials/recipe.html" %}
-    {% include "recipes/partials/recipe.html" %}
-    {% include "recipes/partials/recipe.html" %}
+    {% comment %} For no Django 
+        A variável recipe vai estar disponível para o include.
+        Tudo no Djando é acessível por ponto, incluindo listas e índices.
+        Tags no Django: https://docs.djangoproject.com/pt-br/3.2/topics/templates/
+    {% endcomment %}
+    {% for recipe in recipes %}
+        {% include "recipes/partials/recipe.html" %}
+    {% endfor %}
 </div>
 {% endblock content %}
