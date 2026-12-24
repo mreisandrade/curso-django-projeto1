@@ -35,5 +35,7 @@ def recipe(request, id):
         'recipes/pages/recipe-view.html', 
         context={
             'recipe': make_recipe(),
+            # Flag se a página é de detalhes
+            'is_detail_page': True,
         },
     )
