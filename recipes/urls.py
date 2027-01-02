@@ -20,6 +20,8 @@ urlpatterns = [
     # view: função que renderiza a vizualização da página
     # Nome da página usada no HTML
     path('', views.home, name='home'), # Página inicial
+    # Página de filtragem por categoria
+    path('recipes/category/<int:category_id>/', views.category, name='category'), # Página inicial
     # URL dinâmica para exibir a receita
     # O parâmetro enviado para a view está entre <>
     # A função da view deve receber esse parâmetro como argumento

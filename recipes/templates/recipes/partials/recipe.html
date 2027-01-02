@@ -1,10 +1,13 @@
 <div class="recipe recipe-list-item">
-    <div class="recipe-cover">
-        {% comment %} Não funciona direto pois precisa receber o id da página {% endcomment %}
-        <a href="{% url "recipes:recipe" recipe.id %}">
-            <img src="{{ recipe.cover.url }}" alt="Temporário">
-        </a>
-    </div>
+    {% comment %} Verifica se existe a capa {% endcomment %}
+    {% if recipe.cover %}
+        <div class="recipe-cover">
+            {% comment %} Não funciona direto pois precisa receber o id da página {% endcomment %}
+            <a href="{% url "recipes:recipe" recipe.id %}">
+                <img src="{{ recipe.cover.url }}" alt="Temporário">
+            </a>
+        </div>
+    {% endif %}
     <div class="recipe-title-container">
         <h2 class="recipe-title">
             {% comment %} Não funciona direto pois precisa receber o id da página {% endcomment %}
@@ -16,8 +19,17 @@
     <div class="recipe-author">
         <span class="recipe-author-item">
             <i class="fas fa-user"></i>
-            {{ recipe.author.first_name }} {{ recipe.author.last_name }}
-        </span>
+            {% if recipe.author is not None %}
+                {% if recipe.author.first_name %}
+                    {{ recipe.author.first_name }} {{ recipe.author.last_name }}
+                {% else %}
+                    {{ recipe.author.username }}
+                {% endif %}
+            {% else %}
+                Desconhecido    
+            {% endif %}
+        </span>        
+        
         <span class="recipe-author-item">
             <i class="fas fa-calendar-alt"></i>
             {% comment %} 
@@ -27,12 +39,15 @@
             {{ recipe.created_at|date:"d/m/Y"}} às 
             {{ recipe.created_at|date:"H:i:s"}}
         </span>
-        <span class="recipe-author-item">
-            <a href="/recipes/category/cafe-da-manha/">
-                <i class="fas fa-layer-group"></i>
-                <span>{{ recipe.category.name }}</span>
-            </a>
-        </span>
+        {% comment %} Verifica se a categoria existe {% endcomment %}
+        {% if recipe.category is not None %}
+            <span class="recipe-author-item">
+                <a href="{% url "recipes:category" recipe.category.id %}">
+                    <i class="fas fa-layer-group"></i>
+                    <span>{{ recipe.category.name }}</span>
+                </a>
+            </span>
+        {% endif %}
     </div>
     <div class="recipe-content">
         <p>{{ recipe.description }}</p>

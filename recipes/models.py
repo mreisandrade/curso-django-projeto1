@@ -70,7 +70,11 @@ class Recipe(models.Model):
     # mês e dia
     # É necessário instalar o Pillow para usar o campo de imagem
     cover = models.ImageField(
-        upload_to='recipes/covers/%Y/%m/%d/'
+        upload_to='recipes/covers/%Y/%m/%d/',
+        # Torna opcional enviar a imagem (pode ficar em branco)
+        blank=True,
+        # Valor padrão (vazio)
+        default=''
     )
     # Categoria - Campo relacional (model Category)
     # Necessário fornecer a categoria e o que acontece quando o
@@ -80,6 +84,9 @@ class Recipe(models.Model):
         Category,
         on_delete=models.SET_NULL,
         null=True,
+        # Aceita ficar em branco (opcional)
+        blank=True,
+        default=None, # equivalente ao null
     )
     # Autor - Campo relacional (model User)
     # User é criado pelo próprio Django

@@ -1,0 +1,21 @@
+{% extends "global/base.html" %}
+{% comment %} 
+    Extendendo o arquivo base.
+    Não esqueça de adicionar o caminho da pasta base_templates na lista de BASE_DIRS no settings.py.
+{% endcomment %}
+
+{% block title %}Categoria | {% endblock title %}
+
+{% comment %} Usando a variável content para enviar trechos HTML a base da página {% endcomment %}
+{% block content %}
+<div class="main-content main-content-list container">
+    {% comment %} For no Django 
+        A variável recipe vai estar disponível para o include.
+        Tudo no Djando é acessível por ponto, incluindo listas e índices.
+        Tags no Django: https://docs.djangoproject.com/pt-br/3.2/topics/templates/
+    {% endcomment %}
+    {% for recipe in recipes %}
+        {% include "recipes/partials/recipe.html" %}
+    {% endfor %}
+</div>
+{% endblock content %}
